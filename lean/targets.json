@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9dbde961cd6ccbe4886df5c8986b5cfce92033fab0fa4927a3b556570b914dbc",
-      "source": {
-        "revision": "09567a8bb7ff1cd6200741acb4c88dd045214372",
-        "path": "README.md",
-        "sha256": "e448992d03760f19d9674172cf8f3eee6f28906ee98884d41b85828f16c88209",
-        "authors": [
-          "Marco Ripà",
-          "Gabriele Di Pietro"
-        ],
-        "locator": "Appendix B, Conjecture 3.1, last line of equation (3.4), pp. 493–494",
-        "prior_credit": "Marco Ripà and Gabriele Di Pietro posed this branch in their 2026 journal article. Trureturing supplies the pinned formal proof of this branch, including bases that share prime factors with the radix. Ripà’s follow-up resolves the separate coprime infinitude branch."
-      },
       "reading": {
         "en": {
           "statement": "Write the canonical factorization of $a$ as $a=\\prod_{i=1}^{\\omega(a)}p_i^{\\eta_i}$, where $p_1,\\ldots,p_{\\omega(a)}$ are its distinct prime divisors and the integers $\\eta_i$ are positive. Show that the eventual congruence speeds of $a$ and of each $p_i$ exist, and that\n\n$$v_{\\bar b}^{[r]}(a)\\ge\\min_{1\\le i\\le\\omega(a)}v_{\\bar b}^{[r]}(p_i).$$\n\nFor a base $x>1$, set $T_0(x)=1$ and $T_{b+1}(x)=x^{T_b(x)}$ for $b\\ge 0$. Let $s_b^{[r]}(x)$ be the largest nonnegative integer $n$ such that $T_{b+1}(x)\\equiv T_b(x)\\pmod{r^n}$. The congruence speed at height $b\\ge 1$ is $v_b^{[r]}(x)=s_b^{[r]}(x)-s_{b-1}^{[r]}(x)$. If this speed is constant for all $b\\ge B$ for some integer $B\\ge 1$, write $v_{\\bar b}^{[r]}(x)$ for its eventual value, where $\\bar b$ is the least such $B$.",
@@ -36,7 +23,44 @@
           "title": "Ripà–Di Pietro 合数平方自由进制下的迭代幂同余速度下界",
           "value": "命题把整数幂塔的最终稳定速度与各素因子的速度联系起来，涵盖底数与合数平方自由进制共享素因子的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "高度 1 使用高度 0 的塔。最小合格进制是 6。a 为素数或素数幂时仅有一个素因子。每个因子和 a 各自可用不同的稳定阈值。",
+        "correspondence": {
+          "conclusion": "任意合格 r、a 的速度和 a 的每个不同素因子的速度最终恒定，其素因子速度最小值至多为 a 的速度。Lean 分别要求速度赋值存在，并对每个合格赋值给出达到最小值且满足下界的素因子。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L664-L694",
+          "correspondence": "模 r^n 成立而模 r^(n+1) 失败刻画精确指数。阈值取最小与任取一个合格阈值给出同一个最终值。有限非空的 Nat.primeFactors 使最小值可达到。固定上游 claim 逐层展开后与冻结 Target 的定义体对应，配套 Solution 直接采用 result。https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L35-L61 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L581-L694",
+          "definitions": "T_0 = 1、T_{b+1} = x^{T_b}。s_b 是两相邻塔模 r 的最大幂同余阶。在书写高度 b ≥ 1 处，速度是 s_b−s_{b−1}。最终速度是正高度尾部的常值。Lean 以 hyperoperation 4、两对精确同余和存在尾部阈值刻画这些定义。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://arxiv.org/pdf/2611.10018v1#page=2",
+          "hypotheses": "原刊的 r ∈ S ∖ P 对应 r > 1、Squarefree r、¬ Nat.Prime r。平方自由时 rad(r) = r，因而 a > 1、rad(r) ∤ a 对应 a > 1、¬ r ∣ a。合数 r 不整除任何素因子 p，自然涵盖原刊对 p 的速度使用。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=16 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17",
+          "reviewer": "site-review-N9ldP62jpmqKBaJpRq07isgYg-YbN_OS6pnoeN2QaNs",
+          "scope": "逐字引文取自冻结 README 题目区和 Target。原刊及后续论文核对到固定 PDF 页，登记正文、双语字段和实施件均按封存快照核对。命题范围是合数平方自由进制的存在性和下界，实施件采用静态对应核对。",
+          "source_statement": "原刊为 Marco Ripà 与 Gabriele Di Pietro 的 A compact notation for peculiar properties characterizing integer tetration，刊于 Notes on Number Theory and Discrete Mathematics 32(3)，477–496 页（2026），DOI 10.7546/nntdm.2026.32.3.477-496。所取命题是附录 B 猜想 3.1 的平方自由合数进制分支，式 (3.4) 最后一行在印刷页 493，续文和注 5 在页 494。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=18"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用自然数超运算、模同余、平方自由和素因子有限集。配套解答使用 Trureturing 固定提交 153b6d2335e68edf649ac04fb2e31ab7c88e1308 的 result，证明用到模稳定、LTE、有限最小值的最终斜率和素因数分解的乘积同余。https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean",
+        "domains": "r 取大于 1 的平方自由合数，a 取大于 1 且非 r 的倍数的整数。允许共享部分素因子。高度、同余阶和速度以自然数表示，速度自高度 1 定义。",
+        "evidence": {
+          "audit_sha256": "37590ab7a5a2084e6187318fcfaf28c3c81b7dfc4914166346af9b891828b22d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "588eb3c567de59af4005cd2329b99cac3370bb12ec3b2d1a41121c7e883f447b"
+        },
+        "nonvacuity": "r = 6、a = 20 同时具备共享因子和多个不同素因子，最终速度为 1 并达到下界。r = 6、a = 35 给出严格不等式，底数速度为 2，因子速度均为 1。",
+        "preparer": "site-publication-09567a8bb7ff1cd6200741acb4c88dd045214372",
+        "reviewer": "site-review-N9ldP62jpmqKBaJpRq07isgYg-YbN_OS6pnoeN2QaNs",
+        "source_sha256": "e448992d03760f19d9674172cf8f3eee6f28906ee98884d41b85828f16c88209",
+        "target_digest": "9dbde961cd6ccbe4886df5c8986b5cfce92033fab0fa4927a3b556570b914dbc"
+      },
+      "source": {
+        "authors": [
+          "Marco Ripà",
+          "Gabriele Di Pietro"
+        ],
+        "locator": "Appendix B, Conjecture 3.1, last line of equation (3.4), pp. 493–494",
+        "path": "README.md",
+        "prior_credit": "Marco Ripà and Gabriele Di Pietro posed this branch in their 2026 journal article. Trureturing supplies the pinned formal proof of this branch, including bases that share prime factors with the radix. Ripà’s follow-up resolves the separate coprime infinitude branch.",
+        "revision": "09567a8bb7ff1cd6200741acb4c88dd045214372",
+        "sha256": "e448992d03760f19d9674172cf8f3eee6f28906ee98884d41b85828f16c88209"
+      },
+      "state": "ready",
+      "target_digest": "9dbde961cd6ccbe4886df5c8986b5cfce92033fab0fa4927a3b556570b914dbc"
     }
   }
 }
