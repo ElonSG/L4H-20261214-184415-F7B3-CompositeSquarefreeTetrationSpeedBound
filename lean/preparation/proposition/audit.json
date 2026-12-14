@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "平方自由合数至少有两个不同的素因子。6 是最小的例子，15 给出奇进制的例子。",
+      "clause": "radix-domain",
+      "conclusion": "覆盖所有合数平方自由进制。对这种 r，rad(r) = r。",
+      "definitions": "原刊的 S 是大于 1 的平方自由整数进制集合，P 是素数集合。r ∈ S ∖ P 等价于这三个条件。",
+      "dependencies": "Squarefree、Nat.Prime，以及平方自由数等于其不同素因子的乘积这一事实。",
+      "hypotheses": "r > 1 排除 0 和 1。在此域内，非素数等价于合数。",
+      "nonvacuity": "r = 6 和 a = 2 同时满足全套域条件。",
+      "quantifiers": "全称量化 r ∈ ℕ，依次给出 r > 1、Squarefree r 以及 r 非素数三个条件。后续每个底数及素因子沿用同一个 r。",
+      "scope_and_credit": "README 第 17 行及 Target 第 24 行。集合 S 见原刊定义 3.2，S ∖ P 见式 (3.4) 最后一行。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=16 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = 1 及 r 的倍数在题域之外。a 自身为素数时仍受全称量词约束。",
+      "clause": "base-domain",
+      "conclusion": "量词覆盖互素底数和共享部分素因子的底数。",
+      "definitions": "原刊的 rad(r) ∤ a 在平方自由分支化为 r ∤ a。平方自由使 r ∤ a 等价于存在 q | r 且 q ∤ a 的素数 q。",
+      "dependencies": "Nat 的整除关系和平方自由素因子分解。上游 unitPrimes_nonempty 将此条件转成有限集合非空。",
+      "hypotheses": "可有一部分进制素因子整除 a。剩余至少一个进制素因子与 a 互素，可用来决定最终斜率。",
+      "nonvacuity": "r = 6 时，a = 5 为互素例，a = 20 为共享因子 2 的例。a = 6 被整除条件排除。",
+      "quantifiers": "在每个合格的 r 下全称量化 a ∈ ℕ，条件为 1 < a 和 ¬ r ∣ a。",
+      "scope_and_credit": "README 第 17 行及 Target 第 25 行。条件对应猜想 3.1 的 rad(r) ∤ a 及注 5 的平方自由情形。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=18 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L393-L407",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 1 时使用 T_0 = 1。1 ≤ b 保证 b−1 表示前一高度。",
+      "clause": "tower-indexing",
+      "conclusion": "四个同余测试使用的高度确为 b−1、b、b+1，模数同属进制 r。",
+      "definitions": "hyperoperation 4 x 0 = 1，后继满足 hyperoperation 4 x (h+1) = x^(hyperoperation 4 x h)。对 h 归纳得到 README 的 T_h(x)。",
+      "dependencies": "Mathlib 的 hyperoperation 递推和三阶超运算的幂定义。上游用 hyperoperation_four_eq_tower 展开。",
+      "hypotheses": "x > 1 时塔严格递增。定义 TetrationSpeedAt 对所有自然数有意义，主命题使用大于 1 的底数及其素因子。",
+      "nonvacuity": "x = 2 时，T_0 = 1、T_1 = 2、T_2 = 4、T_3 = 16。",
+      "quantifiers": "任取底数 x > 1 与自然数高度 h。Target 中 TetrationSpeedAt 的参数 a 是该局部底数，调用时也可取任一素因子 p。",
+      "scope_and_credit": "README 第 9 行及 Target 第 5–9 行。后续论文第 2 节明列高度约定，上游给出 Lean 对应。https://arxiv.org/pdf/2611.10018v1#page=2 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L581-L589",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两对测试均允许指数 0，此时下一次失败用模 r 判定。",
+      "clause": "maximum-stable-digits",
+      "conclusion": "Target 前两项同余精确给出 s_{b−1} = n，后两项精确给出 s_b = n+v。平方自由时，s_h 等于所有 q | r 的 ν_q(D_h) 的最小值。",
+      "definitions": "令 D_h = T_{h+1}−T_h。模 r^n 同余等价于 r^n | D_h。可行指数向下封闭，因此在 n 处成立、在 n+1 处失败，等价于 n 是最大可行指数。",
+      "dependencies": "Nat.ModEq、幂整除、exactCongruence_iff_valuation 及 padicValNat_squarefree_eq_min。这里复合 r 的 padicValNat r 表示 r 幂整除阶。",
+      "hypotheses": "x > 1 保证 D_h > 0，r > 1 保证 r 的幂无界。r⁰ = 1 保证存在可行指数，故最大值总存在。",
+      "nonvacuity": "r = 6、x = 2 时 D_0 = 1、D_1 = 2、D_2 = 12，故 s_0 = s_1 = 0 而 s_2 = 1。",
+      "quantifiers": "对固定底数和每个高度 h ≥ 0，最大指数在 n ∈ ℕ 上取。Target 在速度定义中以同一个见证 n 检查前一对塔，并以 n+v 检查后一对。",
+      "scope_and_credit": "README 第 9 行及 Target 第 6–9 行。原刊定义 2.1 写出十进制的精确相邻模数测试，后续论文式 (2.1) 给出一般进制的最大指数。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://arxiv.org/pdf/2611.10018v1#page=2 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L591-L608",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 1 比较 s_1 和 s_0。b = 0 在速度定义的正高度条件之外。v = 0 可表示相同的最大指数。",
+      "clause": "positive-height-speed",
+      "conclusion": "唯一的速度是 s_b−s_{b−1}。取 h = b−1 时，上游 isSpeedAt_succ_iff 的整数差使用 D_{h+1} 及 D_h，顺序一致。",
+      "definitions": "s_b = s_{b−1}+v 等价于整数差 s_b−s_{b−1} = v。对 x > 1，D_h | D_{h+1}，故这个差非负，可由 ℕ 中的 v 表示。",
+      "dependencies": "借助精确最大指数的等价式和塔差递推，无需在 Lean 命题中引入截断减法来表示速度。",
+      "hypotheses": "D_0 = x−1 整除 D_1 = x(x^{D_0}−1)。归纳时用 D_{h+1} = x^{T_h}(x^{D_h}−1)。若 D_{h−1} | D_h，则两项因子分别整除下一高度的对应因子。",
+      "nonvacuity": "r = 6、x = 2 时，v_1 = 0 而 v_2 = 1，故正高度速度允许尚未稳定的早期值。",
+      "quantifiers": "每个正高度 b 单独给出速度 v。量化的 n 紧随正高度条件，给出该高度的前一对塔的精确指数。",
+      "scope_and_credit": "README 第 9 行及 Target 第 4–9 行。原刊定义 2.1 与后续论文式 (2.2) 给出相同的高度差，Lean 证明见相邻阶的等价定理。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://arxiv.org/pdf/2611.10018v1#page=2 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L610-L632",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "B = 1 允许从首个正高度就恒定。b = B 包含在量词中。",
+      "clause": "eventual-speed",
+      "conclusion": "存在任一合格阈值可恢复原文以最小阈值定义的同一个速度。塔差索引的阈值 H 与原题的阈值 B 由 B = H+1 对应。",
+      "definitions": "TetrationConstantSpeed 是最终常值的关系。合格阈值集合一旦非空，按自然数良序有最小元 bar b。",
+      "dependencies": "自然数良序、两个尾部的交叠和正高度速度唯一。上游对应定理为 isConstantSpeed_iff_eventually 和 constantSpeed_unique。",
+      "hypotheses": "两个见证 (B,v) 和 (B′,v′) 在 b = max(B,B′) 同时适用，正高度速度唯一，故 v = v′。",
+      "nonvacuity": "r = 6、x = 5 的最终速度为 1。进制素因子 2 和 3 的局部增量分别是 ν₂(24)−1 = 2 与 ν₃(24) = 1。",
+      "quantifiers": "先存在一个 B ≥ 1，再对同一底数的全部 b ≥ B 要求同一 v。不同底数可有各自的阈值。",
+      "scope_and_credit": "README 第 9 行及 Target 第 12–13 行。最小阈值见原刊定义 2.2，附录 B 将最终常值延伸到一般进制。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L634-L655",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a 为素数时，集合为 {a}。若 a 是更高次素幂，集合仍是单元素。",
+      "clause": "distinct-prime-factors",
+      "conclusion": "索引由集合成员关系表达。每个素因子的速度只参与最小值一次，乘法论证中仍以对应的正指数形成素幂。",
+      "definitions": "Nat.primeFactors 是有限的不同素因子集合，恰对应 p_1 到 p_{ω(a)}。规范分解的正指数由 a.factorization p 给出。",
+      "dependencies": "Nat.primeFactors、Nat.factorization、Nat.prod_primeFactors_pow_factorization，以及素数的整除判据。",
+      "hypotheses": "a > 1 使素因子集合非空。每个成员 p 是大于 1 的素数，且 r 作为大于 1 的合数不能整除 p。",
+      "nonvacuity": "a = 20 = 2²·5 时索引集合是 {2,5}，重数 2 只在 2 的幂次中使用。",
+      "quantifiers": "TetrationSourceSpeeds 对每个 p ∈ a.primeFactors 要求 TetrationConstantSpeed r p (w p)。函数 w 的其他取值自由。",
+      "scope_and_credit": "README 第 5 行及 Target 第 16–18 行。原刊定义 3.1 指定规范分解及不同素因子，乘积中使用重数的步骤见上游。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=16 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L541-L557 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L664-L676",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "共享进制素因子在有限高度可能实现最小值，随后因塔增长离开最小值。即使只有一个 q ∤ x，尾部仍由该局部斜率决定。",
+      "clause": "existence-of-all-speeds",
+      "conclusion": "有限条仿射尾部的最小值最终由最小斜率给出。同斜率取最小截距。其相邻差最终常为这个斜率，故可组装 v 和 w，使第一项合取为真。",
+      "definitions": "平方自由进制的最大指数是各进制素因子的阶的最小值。对 q ∤ x，局部阶最终是斜率 c_q(x) 的仿射数列。对 q | x，有 ν_q(D_{h+1}) = T_h(x)ν_q(x)，最终超过任意给定的仿射上界。",
+      "dependencies": "模稳定、奇素数及 2 的 LTE、进制阶的最小值公式、有限仿射最小值和各素因子速度见证。上游 result 以 Classical.choose 组装 w。",
+      "hypotheses": "r ∤ x 保证至少一个可取最小斜率的 q ∤ x。对 x = a 用题设，对 x = p 用 r 为合数且 p 为素数。奇 q 的 LTE 步骤用塔在模 q−1 下最终稳定，q = 2 且 x 为奇数时用二进 LTE。",
+      "nonvacuity": "r = 6、a = 20 时，a 与因子 2 均只有 3 提供最终斜率，分别为 ν₃(20²−1) = 1、ν₃(2²−1) = 1。因子 5 的最小斜率也是 1。",
+      "quantifiers": "每个合格 (r,a) 先存在 v ∈ ℕ 和 w : ℕ → ℕ。v 对应底数 a，w(p) 对应每个 p ∈ a.primeFactors。各自的存在阈值留在 TetrationConstantSpeed 内部。",
+      "scope_and_credit": "README 第 5 行及 Target 第 26 行。原刊猜想开头及注 5 写出相应存在性，Trureturing 的固定结果同时给出 a 与全部素因子的见证。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=18 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L455-L516 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L657-L682",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "多个因子并列最小可任选其一。单因子时最小值由它给出。允许边界相等，也允许严格大于。",
+      "clause": "minimum-bound",
+      "conclusion": "k > 0 时，每个因子 q 的 q^e 都模 ℓ^(k+δ) 同余于 1，其中奇 ℓ 取 e = ℓ−1、δ = 0，ℓ = 2 取 e = 2、δ = 1。各同余提升至因子重数再相乘，得到 a^e 的同一同余，故 k ≤ c_ℓ(a) = v。k = 0 时由 v ≥ 0 直接成立。",
+      "definitions": "a.primeFactors 非空且有限，故总有速度最小的因子。令 k = w p、v 为 a 的最终速度，则所写合取恰是 min_i v(p_i) ≤ v(a)。",
+      "dependencies": "有限最小值的达到性、速度唯一性、局部增量下界的模同余刻画与素因数分解。上游由 squarefreeProductBound 和 result 完成。",
+      "hypotheses": "不同速度赋值在 a 和各素因子上由最终常值的唯一性确定。取实现 v 的进制素因子 ℓ，其中 ℓ ∤ a，因此 ℓ 也不整除 a 的任一素因子，所有 w(q) ≤ c_ℓ(q)。",
+      "nonvacuity": "r = 6、a = 35 时，5 和 7 的速度均为 1。35 的两个局部增量均为 2，因为 ν₃(1224) = 2 且 ν₂(1224)−1 = 2，故此时下界严格。",
+      "quantifiers": "对每组满足 TetrationSourceSpeeds 的 v 和 w，存在 p ∈ a.primeFactors。对所有 q ∈ a.primeFactors 要求 w p ≤ w q，同时要求 w p ≤ v。",
+      "scope_and_credit": "README 第 7 行及 Target 第 27–29 行。下界方向直接来自 Ripà 与 Di Pietro 式 (3.4) 最后一行。Trureturing 固定证明实现乘积步骤，Reg 固定声明定位最终比较左侧的 w p。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L527-L579 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L683-L694 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/Reg/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "588eb3c567de59af4005cd2329b99cac3370bb12ec3b2d1a41121c7e883f447b",
+  "repository": "lean4human/L4H-20261214-184415-F7B3-CompositeSquarefreeTetrationSpeedBound",
+  "reviewer_operation": "site-review-N9ldP62jpmqKBaJpRq07isgYg-YbN_OS6pnoeN2QaNs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结管理坐标是修订 1、提交 09567a8bb7ff1cd6200741acb4c88dd045214372。冻结 README 第 1、5–9、13、17 行分别与登记标题、陈述、出处及假设逐字对应。Target 与登记 leanStatement 和 0224 注释修订请求中的 Lean 文本逐字节相同。相对 0133 实施 Target 恰有两处文档注释从 constant 改为 fixed，定义体相同。冻结 SHA-256 为 9dbde961cd6ccbe4886df5c8986b5cfce92033fab0fa4927a3b556570b914dbc。登记中英文文本与实施请求对应，登记英文翻译另有学科元数据。两篇 PDF、dossier、证明、Frozen 状态和 Reg 文件的 SHA-256 均匹配 identity.json，dossier 的 Git blob 也匹配。\n\n原刊首页署名 Marco Ripà 与 Gabriele Di Pietro。第 479 页定义 2.1–2.2 给出十进制的精确同余速度及最早恒定高度，第 492 页定义 3.1–3.2 给出不同素因子、重数及平方自由进制集合。第 493 页按一般进制定义最终常值。猜想 3.1 先以 rad(r) ∤ a 限定底数，再在式 (3.4) 最后一行给出 r ∈ S ∖ P 时的下界。第 494 页续文明确指出该不等式是期刊文中的猜想，注 5 说明平方自由进制下速度恒定的充要条件是 r ∤ a。这里 rad(r) = r，且每个素因子 p 另因 r 是合数而满足 r ∤ p，所以冻结正文将该行所用的速度存在性完整写出。题目范围由末行的进制条件固定。后续论文第 2 节的式 (2.1)–(2.2) 也直接确认了冻结正文的一般进制高度索引。https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=1 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=3 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=16 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=17 https://nntdm.net/papers/nntdm-32/NNTDM-32-3-477-496.pdf#page=18 https://arxiv.org/pdf/2611.10018v1#page=2\n\n登记的 original-conjecture 对应两位期刊作者与式 (3.4) 末行。固定 prior-solution 链接对应 Trureturing 的 result。Ripà 独著的 arXiv:2611.10018v1 第 4.1 节定理 4.1 证明非平方自由进制中存在无穷多互素素数底数，其同余速度不最终恒定。随后的范围说明把本题下界留在该定理之外。其引理 3.1–3.2 提供模稳定和局部增量背景，第 2 节记录 Alper Ferudun 的 LTE 判据。优先权按所给 dossier 的未核实记载处理。https://arxiv.org/pdf/2611.10018v1#page=1 https://arxiv.org/pdf/2611.10018v1#page=2 https://arxiv.org/pdf/2611.10018v1#page=3 https://arxiv.org/pdf/2611.10018v1#page=5 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L664-L694 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/Problems/ripa-di-pietro-squarefree-tetration-inequality.md\n\n实施件 Solution 固定 Trureturing 提交 153b6d2335e68edf649ac04fb2e31ab7c88e1308 并直接引用 result。逐层展开 IsSpeedAt、IsConstantSpeed、IsSourceSpeeds、claim，其定义体与冻结 Target 的对应定义一致。result 先给出速度赋值，再用最终速度唯一性证明所有合格赋值下的下界。Reg 的实际读出是 w p，所检变体为 w p+1，在 r = 6、a = 5 的单素因子情形无法满足。上游 Frozen 记录 result 的公理闭包为 Classical.choice、Quot.sound、propext。实施件及这些记录均按静态材料核对。https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L35-L61 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean#L647-L694 https://github.com/the-omega-institute/trureturing/blob/153b6d2335e68edf649ac04fb2e31ab7c88e1308/Reg/D5/S3/Arith/Tetration/RipaDiPietroSquarefreeTetrationInequality.lean\n\n格式逐级与指定 Ateş evidence.json 及 Daugherty 猜想 6.2 的实际接受请求比较。Daugherty 的本地 response.json 记 HTTP 200，after.json 记 HTTP 200 和 submitted，disclosure.json 记 HTTP 200 和 accepted。去除 agentDisclosure 后以键排序的紧凑 UTF-8 JSON 计算请求摘要，得到 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与披露回执相符。本文沿用相同的双语纯文字 reading、review_scope、逐字引文对、supported 与 matches 审计字段。",
+  "source_digest": "e448992d03760f19d9674172cf8f3eee6f28906ee98884d41b85828f16c88209",
+  "target_id": "proposition"
+}
